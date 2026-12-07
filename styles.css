@@ -1,0 +1,230 @@
+/* ==========================================================================
+   ElevenReader Obsidian Bridge - Styles
+   Theme-adaptive (Light & Dark), RTL/LTR & KaTeX/MathJax safe
+   ========================================================================== */
+
+:root {
+  --er-line-highlight-bg: rgba(59, 130, 246, 0.14);
+  --er-line-highlight-border: #3b82f6;
+  --er-word-highlight-bg: rgba(250, 204, 21, 0.42);
+  --er-word-highlight-text: inherit;
+}
+
+/* CodeMirror 6 (Live Preview & Source Mode) Highlights */
+.cm-line.er-cm-active-line {
+  background-color: var(--er-line-highlight-bg) !important;
+  box-shadow: inset 3px 0 0 0 var(--er-line-highlight-border);
+  border-radius: 3px;
+  transition: background-color 0.14s ease;
+}
+
+.cm-line.er-cm-active-line[dir="rtl"] {
+  box-shadow: inset -3px 0 0 0 var(--er-line-highlight-border);
+}
+
+.er-cm-active-word {
+  background-color: var(--er-word-highlight-bg) !important;
+  color: var(--er-word-highlight-text);
+  border-radius: 3px;
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Reading View (Non-destructive block highlight — preserves KaTeX/MathJax) */
+.markdown-preview-view .er-reading-active-block {
+  background-color: var(--er-line-highlight-bg) !important;
+  box-shadow: inset 3px 0 0 0 var(--er-line-highlight-border);
+  border-radius: 6px;
+  padding-inline: 6px;
+  transition: background-color 0.15s ease;
+}
+
+/* ElevenReader Sidebar / Pane Container */
+.er-view-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--background-primary);
+}
+
+/* Top Controls Panel */
+.er-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  flex-shrink: 0;
+}
+
+.er-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.er-controls-row.er-space-between {
+  justify-content: space-between;
+}
+
+.er-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--interactive-normal);
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+  white-space: nowrap;
+}
+
+.er-btn:hover {
+  background-color: var(--interactive-hover);
+}
+
+.er-btn.er-btn-primary {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+  font-weight: 600;
+}
+
+.er-btn.er-btn-primary:hover {
+  background-color: var(--interactive-accent-hover);
+}
+
+.er-btn.er-btn-danger {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: var(--text-error, #ef4444);
+}
+
+.er-btn.er-btn-active {
+  border-color: var(--interactive-accent);
+  color: var(--interactive-accent);
+  background-color: var(--background-modifier-hover);
+}
+
+.er-btn.er-btn-icon {
+  padding: 4px 7px;
+  min-width: 28px;
+}
+
+.er-select {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  max-width: 170px;
+  cursor: pointer;
+}
+
+.er-speed-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.er-speed-slider {
+  width: 82px;
+  cursor: pointer;
+  accent-color: var(--interactive-accent);
+}
+
+.er-speed-badge {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.er-status-bar-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+.er-status-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.er-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--text-faint);
+  margin-inline-end: 5px;
+  flex-shrink: 0;
+}
+
+.er-status-dot.connected {
+  background-color: #10b981;
+}
+
+.er-status-dot.playing {
+  background-color: #3b82f6;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.7);
+}
+
+/* Webview Container */
+.er-webview-wrap {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  background-color: var(--background-primary);
+}
+
+.er-webview {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: flex;
+}
+
+/* Compact Status Bar Player */
+.er-statusbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.er-statusbar-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.er-statusbar-btn:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-hover);
+}
