@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "minAppVersion": "1.5.0",
   "description": "Connects Obsidian to your ElevenReader Ultra account with live word and line highlighting in notes, playback controls, voice and speed customization, and selection or cursor reading.",
-  "author": "Custom Plugin for Nooshin",
+  "author": "nooshinal",
   "isDesktopOnly": true
 }
